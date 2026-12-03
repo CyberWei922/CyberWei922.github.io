@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T15:25:10Z",
+  "updated_at": "2026-12-03T17:48:31Z",
   "all_time": {
     "distance_km": 8355.4,
     "moving_time_h": 324.7,
@@ -49,14 +49,6 @@
       "moving_time_h": 1.0,
       "elevation_m": 0,
       "avg_speed_kmh": 18.9
-    },
-    {
-      "name": "晚间骑行",
-      "date": "2026-10-16",
-      "distance_km": 16.1,
-      "moving_time_h": 0.7,
-      "elevation_m": 0,
-      "avg_speed_kmh": 23.7
     }
   ],
   "strava_url": "https://www.strava.com/athletes/152238954"
