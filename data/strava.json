@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T15:03:09Z",
+  "updated_at": "2026-12-16T22:53:20Z",
   "all_time": {
     "distance_km": 8355.4,
     "moving_time_h": 324.7,
@@ -13,8 +13,8 @@
     "count": 80
   },
   "recent_4w": {
-    "distance_km": 60.3,
-    "count": 2
+    "distance_km": 27.6,
+    "count": 1
   },
   "biggest_ride_km": 205.4,
   "recent_activities": [
