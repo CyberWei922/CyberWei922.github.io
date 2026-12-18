@@ -269,6 +269,7 @@
             <span class="chip">树莓派 4B</span>
           </div>
           <div class="link-row">
+            <button class="btn btn-primary" type="button" data-lightbox-video="assets/ball-vision-demo.mp4" data-caption="2026 全国电赛 H 题 — 树莓派 4B OpenCV 反光金属球实时追踪实机画面（60 FPS · 10% CPU · 已透视矫正与静音）">实机追踪演示 ▶</button>
             <a class="btn" href="https://github.com/CyberWei922/Raspberry_Pi_Ball_Vision" target="_blank" rel="noopener">视觉仓库 ↗</a>
             <a class="btn" href="https://github.com/CyberWei922/2026Ti-Cup-H" target="_blank" rel="noopener">控制仓库 ↗</a>
           </div>
@@ -416,10 +417,11 @@
     <span>cyberwei.me</span>
   </footer>
 
-  <!-- Lightbox Modal -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览">
+  <!-- Lightbox Modal (Image & Muted Loop Video) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="媒体放大预览">
     <div class="lightbox-inner">
       <img id="lightbox-img" src="" alt="">
+      <video id="lightbox-video" autoplay loop muted playsinline style="display:none"></video>
       <div class="lightbox-caption" id="lightbox-caption"></div>
     </div>
   </div>

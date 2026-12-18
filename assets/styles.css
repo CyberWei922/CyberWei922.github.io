@@ -763,12 +763,18 @@ a {
   gap: 12px;
 }
 
-.lightbox img {
+.lightbox img,
+.lightbox video {
   max-width: 100%;
   max-height: 82vh;
   border-radius: 12px;
   background: #ffffff;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.lightbox video {
+  width: min(720px, 90vw);
+  background: #0b0f17;
 }
 
 .lightbox-caption {
