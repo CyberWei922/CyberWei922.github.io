@@ -1,804 +1,433 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CyberWei — 微电子 · 折腾 · 骑行</title>
-<meta name="description" content="安徽大学微电子专业学生，热衷于 Linux 系统、网络架构与 Android 底层，也骑公路车。这里是我的折腾记录。">
-<meta property="og:title" content="CyberWei">
-<meta property="og:description" content="微电子专业学生，热衷于 Linux 系统、网络架构与 Android 底层，也骑公路车。">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://cyberwei922.github.io/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="CyberWei">
-<meta name="twitter:description" content="微电子专业学生，热衷于 Linux 系统、网络架构与 Android 底层，也骑公路车。">
-<link rel="canonical" href="https://cyberwei922.github.io/">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js" integrity="sha512-7OPGA/pLAD3KM4IQON/JLQ2OkMHCjAGVaFJ0r04sFuaGMFkDU4GWiHOPMkpZqpD8bJJcmKR0O4VfCVHIVVLw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap');
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#07090f;--s1:#0c0f1a;--s2:#111525;--s3:#161b2e;
-  --ac:#00d4aa;--ac2:#3b9eff;--ac3:#9b7bff;--ac4:#ff6b6b;
-  --tx:#dce3f0;--mt:#4e5f7a;--mt2:#2d3a50;
-  --br:rgba(255,255,255,0.07);--brac:rgba(0,212,170,0.2);
-  --mono:'JetBrains Mono',monospace;--sans:'Inter',sans-serif;
-}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--tx);font-family:var(--sans);min-height:100vh;overflow-x:hidden;position:relative;opacity:0;transition:opacity .45s ease}
-body.is-ready{opacity:1}
-body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(ellipse 70% 50% at 10% 60%,rgba(0,212,170,0.05) 0%,transparent 70%),
-    radial-gradient(ellipse 60% 40% at 90% 20%,rgba(59,158,255,0.04) 0%,transparent 70%),
-    linear-gradient(rgba(255,255,255,0.011) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,0.011) 1px,transparent 1px);
-  background-size:100% 100%,100% 100%,36px 36px,36px 36px}
-
-/* PAGE REVEAL */
-.page{display:none;opacity:0;transform:translateY(14px);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
-.page.active{display:block;opacity:1;transform:none}
-.hero,.skill-card,.proj-card,.gear-card,.strava-stat,.act-card,.post-card,.ac-cell,.chip{animation:cardIn .65s cubic-bezier(.2,.8,.2,1) both;animation-fill-mode:both}
-@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}}
-
-/* NAV */
-.nav{position:fixed;bottom:clamp(14px,3vh,26px);left:50%;transform:translateX(-50%);z-index:200;
-  display:flex;align-items:center;padding:5px 7px;gap:2px;border-radius:100px;
-  background:rgba(8,12,24,0.65);
-  backdrop-filter:blur(40px) saturate(2) brightness(1.1);
-  -webkit-backdrop-filter:blur(40px) saturate(2) brightness(1.1);
-  border:1px solid rgba(255,255,255,0.12);
-  box-shadow:0 0 0 0.5px rgba(0,0,0,0.5),0 12px 40px rgba(0,0,0,0.6),
-    inset 0 1px 0 rgba(255,255,255,0.13),inset 0 -1px 0 rgba(0,0,0,0.3);
-  max-width:calc(100vw - 24px)}
-.nav-logo{font-family:var(--mono);font-size:12px;color:#fff;padding:6px 14px 6px 10px;
-  letter-spacing:0.06em;font-weight:500;display:flex;align-items:center;gap:7px;cursor:pointer;
-  border-right:1px solid rgba(255,255,255,0.08);margin-right:2px;flex-shrink:0;
-  background:none;border-top:none;border-bottom:none;border-left:none;outline:none}
-.nav-brand-name{color:#fff;font-weight:500}
-.logo-dot{width:6px;height:6px;border-radius:50%;background:var(--ac);flex-shrink:0;
-  animation:glow 3s ease-in-out infinite}
-@keyframes glow{0%,100%{box-shadow:0 0 4px var(--ac),0 0 10px rgba(0,212,170,0.2)}
-  50%{box-shadow:0 0 8px var(--ac),0 0 24px rgba(0,212,170,0.5)}}
-.logo-sub{color:var(--mt);font-size:10px}
-.nav-pill{font-family:var(--mono);font-size:11px;letter-spacing:0.05em;
-  color:rgba(255,255,255,0.38);padding:7px 16px;border-radius:100px;
-  cursor:pointer;transition:all 0.22s cubic-bezier(0.34,1.56,0.64,1);border:none;background:none;white-space:nowrap}
-.nav-pill:hover{color:rgba(255,255,255,0.75)}
-.nav-pill.active{color:#fff;background:rgba(255,255,255,0.1);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,0.18),inset 0 -1px 0 rgba(0,0,0,0.2),0 0 0 0.5px rgba(255,255,255,0.1)}
-.nav-div{width:1px;height:18px;background:rgba(255,255,255,0.08);margin:0 3px;flex-shrink:0}
-.nav-link{font-family:var(--mono);font-size:10px;color:rgba(255,255,255,0.3);
-  padding:7px 10px;border-radius:100px;cursor:pointer;transition:color 0.2s;
-  text-decoration:none;letter-spacing:0.04em;border:none;background:none}
-.nav-link:hover{color:rgba(255,255,255,0.65)}
-
-/* LAYOUT */
-.main{padding-bottom:clamp(80px,12vh,110px)}
-.page{display:none}
-.page.active{display:block}
-.wrap{max-width:920px;margin:0 auto;padding:0 clamp(16px,4vw,40px);position:relative;z-index:1}
-.wrap-n{max-width:740px;margin:0 auto;padding:0 clamp(16px,4vw,40px);position:relative;z-index:1}
-
-/* SHARED */
-.sh{display:flex;align-items:center;gap:14px;margin:clamp(48px,8vh,72px) 0 clamp(16px,2.5vh,24px)}
-.sh-tag{font-family:var(--mono);font-size:10px;color:var(--ac);letter-spacing:0.18em;text-transform:uppercase;flex-shrink:0}
-.sh-title{font-size:clamp(14px,2vw,17px);font-weight:400;color:rgba(255,255,255,0.88);flex-shrink:0}
-.sh-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0.08),transparent)}
-.sh-link{font-family:var(--mono);font-size:10px;color:var(--mt);text-decoration:none;transition:color 0.2s;flex-shrink:0}
-.sh-link:hover{color:var(--ac)}
-.btn{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);
-  font-size:clamp(10px,1.4vw,12px);letter-spacing:0.06em;
-  padding:clamp(8px,1.5vh,11px) clamp(14px,2.5vw,20px);
-  border-radius:8px;text-decoration:none;transition:all 0.22s;cursor:pointer;border:none}
-.btn-p{background:var(--ac);color:#060a12;font-weight:600}
-.btn-p:hover{filter:brightness(1.12);transform:translateY(-1px)}
-.btn-g{background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.55);border:1px solid rgba(255,255,255,0.1)}
-.btn-g:hover{background:rgba(255,255,255,0.09);color:#fff;transform:translateY(-1px)}
-.tag-chip{display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 7px;
-  border-radius:4px;background:rgba(255,255,255,0.05);color:var(--mt);border:1px solid var(--br)}
-
-/* LOADING */
-.ld-box{text-align:center;padding:48px 0}
-.ld{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ac);margin:0 3px;animation:bd 1.2s infinite}
-.ld:nth-child(2){animation-delay:.2s}.ld:nth-child(3){animation-delay:.4s}
-@keyframes bd{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-8px)}}
-.ld-txt{font-family:var(--mono);font-size:11px;color:var(--mt);margin-top:10px}
-
-/* ══ HOME ══ */
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;
-  padding:clamp(40px,8vh,80px) 0 clamp(32px,6vh,56px)}
-.hero-eyebrow{font-family:var(--mono);font-size:clamp(10px,1.5vw,12px);color:var(--ac);
-  letter-spacing:0.16em;margin-bottom:18px;display:flex;align-items:center;gap:10px}
-.hero-eyebrow::before{content:'';width:22px;height:1px;background:var(--ac)}
-.hero-name{font-size:clamp(36px,8vw,88px);font-weight:300;line-height:1.05;
-  letter-spacing:-0.03em;color:#fff;margin-bottom:10px}
-.hero-name em{font-style:normal;font-weight:600;
-  background:linear-gradient(135deg,var(--ac) 0%,var(--ac2) 55%,var(--ac3) 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.hero-quote{font-family:var(--mono);font-size:clamp(11px,1.5vw,13px);color:var(--mt);
-  margin-bottom:clamp(16px,3vh,28px);letter-spacing:0.04em}
-.hero-quote span{color:rgba(155,123,255,0.6)}
-.hero-bio{font-size:clamp(13px,1.8vw,15px);color:rgba(180,200,220,0.65);line-height:1.8;
-  max-width:520px;margin-bottom:clamp(24px,5vh,40px)}
-.hero-bio strong{color:rgba(220,230,240,0.85);font-weight:500}
-.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
-
-/* ── SKILLS ── */
-.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
-  gap:clamp(8px,1.2vw,12px);margin-bottom:clamp(40px,6vh,60px)}
-.skill-card{background:var(--s1);border:1px solid var(--br);border-radius:12px;padding:18px 20px;
-  transition:border-color 0.2s,background 0.2s}
-.skill-card:hover{border-color:rgba(255,255,255,0.13);background:var(--s2)}
-.skill-card-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.skill-icon{width:32px;height:32px;border-radius:7px;display:flex;align-items:center;
-  justify-content:center;font-size:14px;flex-shrink:0}
-.si-blue{background:rgba(59,158,255,0.1);color:var(--ac2)}
-.si-teal{background:rgba(0,212,170,0.1);color:var(--ac)}
-.si-amber{background:rgba(255,180,50,0.1);color:#ffb432}
-.si-purple{background:rgba(155,123,255,0.1);color:var(--ac3)}
-.si-green{background:rgba(52,211,153,0.1);color:#34d399}
-.si-coral{background:rgba(255,107,107,0.1);color:var(--ac4)}
-.skill-cat{font-family:var(--mono);font-size:11px;font-weight:500;color:#fff}
-.skill-list{display:flex;flex-direction:column;gap:8px}
-.skill-item{display:flex;align-items:center;gap:10px}
-.skill-name{font-size:12px;color:var(--tx);min-width:130px;flex-shrink:0}
-.skill-bar-wrap{flex:1;height:4px;background:rgba(255,255,255,0.06);border-radius:100px;overflow:hidden}
-.skill-bar{height:100%;border-radius:100px;transition:width 0.8s cubic-bezier(0.34,1.56,0.64,1)}
-.bar-teal{background:linear-gradient(90deg,var(--ac),rgba(0,212,170,0.6))}
-.bar-blue{background:linear-gradient(90deg,var(--ac2),rgba(59,158,255,0.6))}
-.bar-amber{background:linear-gradient(90deg,#ffb432,rgba(255,180,50,0.6))}
-.bar-purple{background:linear-gradient(90deg,var(--ac3),rgba(155,123,255,0.6))}
-.bar-green{background:linear-gradient(90deg,#34d399,rgba(52,211,153,0.6))}
-.bar-coral{background:linear-gradient(90deg,var(--ac4),rgba(255,107,107,0.6))}
-.skill-note{font-family:var(--mono);font-size:9px;color:var(--mt);flex-shrink:0;min-width:40px;text-align:right}
-
-/* ── PROJECTS ── */
-.proj-list{display:flex;flex-direction:column;gap:10px;margin-bottom:clamp(40px,6vh,60px)}
-.proj-card{background:var(--s1);border:1px solid var(--br);border-radius:10px;
-  padding:clamp(14px,2.5vw,20px) clamp(16px,3vw,24px);
-  display:flex;gap:16px;align-items:flex-start;transition:all 0.18s}
-.proj-card:hover{border-color:rgba(255,255,255,0.13);background:var(--s2)}
-.proj-idx{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,0.1);
-  flex-shrink:0;padding-top:2px;min-width:24px}
-.proj-body{flex:1;min-width:0}
-.proj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:5px}
-.proj-title{font-size:clamp(13px,1.8vw,15px);font-weight:500;color:#fff}
-.proj-date{font-family:var(--mono);font-size:10px;color:var(--mt);flex-shrink:0;padding-top:2px}
-.proj-desc{font-size:clamp(11px,1.5vw,13px);color:var(--mt);line-height:1.65;margin-bottom:10px}
-.proj-tags{display:flex;gap:5px;flex-wrap:wrap}
-.ptag{font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:4px}
-.ptag-net{background:rgba(155,123,255,0.07);color:var(--ac3);border:1px solid rgba(155,123,255,0.18)}
-.ptag-sys{background:rgba(255,180,50,0.07);color:#ffb432;border:1px solid rgba(255,180,50,0.18)}
-.ptag-and{background:rgba(52,211,153,0.07);color:#34d399;border:1px solid rgba(52,211,153,0.18)}
-.ptag-web{background:rgba(59,158,255,0.07);color:var(--ac2);border:1px solid rgba(59,158,255,0.18)}
-.ptag-def{background:rgba(0,212,170,0.07);color:var(--ac);border:1px solid var(--brac)}
-
-/* ── GEAR TREE ── */
-.gear-section{margin-bottom:clamp(40px,6vh,60px)}
-.gear-category{margin-bottom:28px}
-.gear-cat-label{font-family:var(--mono);font-size:10px;color:var(--mt);letter-spacing:0.14em;
-  text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px}
-.gear-cat-label::after{content:'';flex:1;height:1px;background:var(--br)}
-.gear-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
-.gear-card{background:var(--s1);border:1px solid var(--br);border-radius:10px;
-  padding:14px 16px;transition:all 0.18s}
-.gear-card:hover{border-color:rgba(255,255,255,0.13);background:var(--s2)}
-.gear-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
-.gear-emoji{font-size:18px;flex-shrink:0;line-height:1.2}
-.gear-info{flex:1;min-width:0}
-.gear-name{font-size:13px;font-weight:500;color:#fff;margin-bottom:1px}
-.gear-role{font-family:var(--mono);font-size:10px;color:var(--ac);letter-spacing:0.04em}
-.gear-desc{font-size:11px;color:var(--mt);line-height:1.55;margin-bottom:8px}
-.gear-tags{display:flex;gap:4px;flex-wrap:wrap}
-.gtag{font-family:var(--mono);font-size:9px;padding:1px 6px;border-radius:3px;
-  background:rgba(255,255,255,0.04);color:var(--mt);border:1px solid var(--br)}
-
-/* ── STRAVA ── */
-.strava-wrap{margin-bottom:clamp(40px,6vh,60px)}
-.strava-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px}
-.strava-title{display:flex;align-items:center;gap:8px}
-.strava-dot{font-size:18px}
-.strava-bike-model{font-size:13px;color:var(--tx);font-weight:500}
-.strava-updated{font-family:var(--mono);font-size:10px;color:var(--mt)}
-.strava-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:16px}
-.strava-stat{background:var(--s1);border:1px solid var(--br);border-radius:10px;padding:14px 16px}
-.ss-val{font-family:var(--mono);font-size:clamp(18px,3vw,24px);font-weight:500;color:#fff;display:block;margin-bottom:2px}
-.ss-val span{font-size:12px;font-weight:400;color:var(--mt)}
-.ss-lbl{font-size:11px;color:var(--mt)}
-.strava-activities{display:flex;flex-direction:column;gap:7px}
-.act-card{background:var(--s1);border:1px solid var(--br);border-radius:8px;
-  padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.act-left{flex:1;min-width:0}
-.act-name{font-size:13px;font-weight:500;color:#fff;margin-bottom:2px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.act-date{font-family:var(--mono);font-size:10px;color:var(--mt)}
-.act-right{display:flex;gap:16px;flex-shrink:0}
-.act-metric{text-align:right}
-.act-val{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--ac);display:block}
-.act-unit{font-size:10px;color:var(--mt)}
-.strava-link{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;
-  color:var(--mt);border:1px solid var(--br);border-radius:6px;padding:6px 12px;
-  text-decoration:none;transition:all 0.2s;margin-top:12px}
-.strava-link:hover{color:var(--ac);border-color:var(--brac)}
-.strava-orange{color:#fc4c02}
-
-/* ── ABOUT ── */
-.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-  gap:8px;margin-bottom:clamp(36px,6vh,52px)}
-.ac-cell{background:var(--s1);border:1px solid var(--br);border-radius:8px;padding:14px 16px}
-.ac-k{font-family:var(--mono);font-size:9px;color:var(--mt);letter-spacing:0.14em;
-  text-transform:uppercase;margin-bottom:5px}
-.ac-v{font-size:13px;color:var(--tx)}
-.contact-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:clamp(36px,6vh,52px)}
-.chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;
-  color:rgba(255,255,255,0.45);background:var(--s1);border:1px solid var(--br);
-  border-radius:100px;padding:7px 14px;text-decoration:none;transition:all 0.2s}
-.chip:hover{color:#fff;border-color:rgba(255,255,255,0.2)}
-.cdot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
-footer{border-top:1px solid var(--br);padding:20px 0;display:flex;
-  justify-content:space-between;align-items:center}
-.ft{font-family:var(--mono);font-size:10px;color:var(--mt);letter-spacing:0.06em}
-
-/* ── BLOG ── */
-.blog-hero{padding:clamp(40px,7vh,64px) 0 clamp(24px,4vh,36px)}
-.blog-hero h2{font-size:clamp(22px,4vw,34px);font-weight:300;color:#fff;margin-bottom:6px;letter-spacing:-0.02em}
-.blog-hero p{font-family:var(--mono);font-size:clamp(10px,1.4vw,12px);color:var(--mt)}
-.blog-toolbar{display:flex;justify-content:space-between;align-items:center;
-  margin-bottom:clamp(14px,2.5vh,22px);flex-wrap:wrap;gap:10px}
-.filters{display:flex;gap:6px;flex-wrap:wrap}
-.fp{font-family:var(--mono);font-size:clamp(9px,1.2vw,11px);color:var(--mt);
-  padding:5px clamp(10px,1.8vw,14px);border-radius:100px;border:1px solid var(--br);
-  background:none;cursor:pointer;transition:all 0.18s;letter-spacing:0.05em}
-.fp:hover{color:var(--tx);border-color:rgba(255,255,255,0.2)}
-.fp.active{color:var(--ac);border-color:var(--brac);background:rgba(0,212,170,0.06)}
-.post-list{display:flex;flex-direction:column;gap:8px;margin-bottom:24px;min-height:160px}
-.post-card{background:var(--s1);border:1px solid var(--br);border-radius:10px;
-  padding:clamp(13px,2.5vw,18px) clamp(15px,3vw,22px);cursor:pointer;
-  transition:all 0.18s;display:flex;gap:clamp(10px,2vw,18px);align-items:flex-start}
-.post-card:hover{border-color:rgba(255,255,255,0.13);background:var(--s2);transform:translateX(3px)}
-.post-idx{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,0.1);
-  flex-shrink:0;padding-top:2px;min-width:24px}
-.post-main{flex:1;min-width:0}
-.post-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:5px}
-.post-title{font-size:clamp(13px,1.8vw,15px);font-weight:500;color:#fff;line-height:1.4}
-.post-date{font-family:var(--mono);font-size:10px;color:var(--mt);flex-shrink:0;padding-top:2px}
-.post-snip{font-size:clamp(11px,1.5vw,12px);color:var(--mt);line-height:1.6;margin-bottom:8px;
-  display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.post-tags{display:flex;gap:5px;flex-wrap:wrap}
-.blgtag{font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:4px}
-.blgtag.hw{background:rgba(0,212,170,0.07);color:var(--ac);border:1px solid rgba(0,212,170,0.18)}
-.blgtag.sw{background:rgba(59,158,255,0.07);color:var(--ac2);border:1px solid rgba(59,158,255,0.18)}
-.blgtag.lf{background:rgba(251,191,36,0.07);color:#fbbf24;border:1px solid rgba(251,191,36,0.18)}
-.blgtag.df{background:rgba(155,123,255,0.07);color:var(--ac3);border:1px solid rgba(155,123,255,0.18)}
-.pagination{display:flex;gap:5px;justify-content:center;padding-bottom:clamp(24px,5vh,48px)}
-.pg{font-family:var(--mono);font-size:11px;padding:6px 13px;border-radius:6px;
-  border:1px solid var(--br);background:transparent;color:var(--mt);cursor:pointer;transition:all 0.18s}
-.pg:hover:not(:disabled){border-color:rgba(255,255,255,0.2);color:var(--tx)}
-.pg.cur{border-color:var(--brac);color:var(--ac);background:rgba(0,212,170,0.07)}
-.pg:disabled{opacity:0.25;cursor:not-allowed}
-.msg-box{text-align:center;padding:56px 0;font-size:13px;color:var(--mt);line-height:1.8}
-
-/* ── ARTICLE ── */
-.art-wrap{padding:clamp(28px,5vh,48px) 0 clamp(48px,10vh,80px)}
-.back-btn{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;
-  color:var(--mt);cursor:pointer;margin-bottom:28px;transition:color 0.2s;border:none;background:none;padding:0}
-.back-btn:hover{color:var(--ac)}
-.art-meta{padding-bottom:20px;border-bottom:1px solid var(--br);margin-bottom:22px}
-.art-title{font-size:clamp(19px,3.5vw,26px);font-weight:400;color:#fff;line-height:1.3;margin-bottom:12px}
-.art-info{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.art-date{font-family:var(--mono);font-size:11px;color:var(--mt)}
-.gh-link{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;
-  color:var(--mt);border:1px solid var(--br);border-radius:6px;padding:7px 13px;
-  text-decoration:none;transition:all 0.2s;margin-bottom:24px}
-.gh-link:hover{color:var(--ac);border-color:var(--brac)}
-.art-body{font-size:clamp(14px,2vw,16px);line-height:1.85;color:rgba(180,200,220,0.82)}
-.art-body h1,.art-body h2,.art-body h3{color:#fff;font-weight:500;margin:2em 0 0.7em}
-.art-body h1{font-size:clamp(18px,2.5vw,22px)}.art-body h2{font-size:clamp(16px,2.2vw,19px)}.art-body h3{font-size:clamp(14px,2vw,16px)}
-.art-body p{margin-bottom:1em}
-.art-body code{font-family:var(--mono);font-size:0.85em;background:rgba(0,212,170,0.07);
-  color:var(--ac);padding:2px 6px;border-radius:4px;border:1px solid rgba(0,212,170,0.12)}
-.art-body pre{background:var(--s1);border:1px solid var(--br);border-radius:10px;
-  padding:16px 20px;overflow-x:auto;margin:1.5em 0}
-.art-body pre code{background:none;border:none;padding:0;color:var(--tx)}
-.art-body blockquote{border-left:2px solid var(--ac);padding-left:16px;margin:1.5em 0;color:var(--mt);font-style:italic}
-.art-body ul,.art-body ol{padding-left:1.5em;margin-bottom:1em}
-.art-body li{margin-bottom:4px}
-.art-body a{color:var(--ac);text-decoration:none}.art-body a:hover{text-decoration:underline}
-.art-body img{max-width:100%;border-radius:10px;margin:1em 0;border:1px solid var(--br)}
-.art-body hr{border:none;border-top:1px solid var(--br);margin:2em 0}
-.art-body table{width:100%;border-collapse:collapse;margin:1.5em 0;font-size:0.9em}
-.art-body th{background:var(--s1);color:var(--ac);padding:9px 13px;border:1px solid var(--br);font-family:var(--mono);font-size:0.85em;text-align:left}
-.art-body td{padding:9px 13px;border:1px solid var(--br);color:var(--mt)}
-.art-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--br);padding-top:22px}
-
-/* RESPONSIVE */
-@media(max-width:600px){
-  .logo-sub,.nav-link,.nav-div{display:none}
-  .proj-card{flex-direction:column;gap:6px}
-  .proj-idx{display:none}
-  .proj-top{flex-direction:column;gap:3px}
-  .post-card{flex-direction:column;gap:6px}
-  .post-idx{display:none}
-  .post-row{flex-direction:column;gap:3px}
-  .act-card{flex-direction:column;align-items:flex-start}
-  .act-right{gap:12px}
-}
-@media(max-width:380px){
-  .nav-shell{width:calc(100% - 20px)}
-  .nav-pill{padding:7px 12px;font-size:10px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>潘佳纬 (CyberWei) — AI Agent 工程 &amp; 嵌入式软硬件协同</title>
+  <meta name="description" content="潘佳纬的个人主页：安徽大学微电子科学与工程本科在读，专注 AI Agent 确定性验证闭环与嵌入式软硬件协同。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('cyberwei-theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
 </head>
 <body>
+  <!-- Sticky Navigation -->
+  <header class="nav-wrap">
+    <nav class="nav">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>潘佳纬</span>
+        <span class="brand-sub">/ cyberwei.me</span>
+      </a>
 
-<!-- NAV -->
-<nav class="nav" id="nav" aria-label="主导航">
-  <button class="nav-logo" onclick="go('home')" aria-label="返回主页">
-    <span class="logo-dot"></span>
-    <span class="nav-brand-name">CyberWei</span>
-    <span class="logo-sub">/ EE</span>
-  </button>
-  <button class="nav-pill active" id="tab-home" onclick="go('home')" aria-current="page">主页</button>
-  <button class="nav-pill" id="tab-blog" onclick="go('blog')">博客</button>
-  <div class="nav-div" role="separator"></div>
-  <a class="nav-link" href="https://github.com/CyberWei922" target="_blank" rel="noopener noreferrer" aria-label="GitHub（新标签页打开）">GitHub</a>
-  <a class="nav-link" href="https://www.strava.com/athletes/152238954" target="_blank" rel="noopener noreferrer" aria-label="Strava（新标签页打开）">Strava</a>
-  <a class="nav-link" href="https://b23.tv/1czpDiD" target="_blank" rel="noopener noreferrer" aria-label="Bilibili（新标签页打开）">Bili</a>
-</nav>
-
-<div class="main">
-
-<!-- ══ HOME ══ -->
-<div id="page-home" class="page active">
-<div class="wrap">
-
-  <section class="hero">
-    <div class="hero-eyebrow">安徽大学 · 微电子科学与工程 · 2024级</div>
-    <h1 class="hero-name">你好，<br>我是 <em>CyberWei</em></h1>
-    <p class="hero-quote"><span>"</span> 斯人已逝，信仰长存 <span>"</span></p>
-    <p class="hero-bio">
-      微电子专业学生，同时对计算机系统有浓厚兴趣与自驱探索。<br>
-      高中起自学前端开发，擅长 <strong>Linux 系统、网络架构与 Android 底层</strong>，
-      热衷于把硬件榨到极限。正备战全国大学生电子设计竞赛。
-    </p>
-    <div class="hero-cta">
-      <a class="btn btn-p" href="https://github.com/CyberWei922" target="_blank">GitHub →</a>
-      <button class="btn btn-g" onclick="go('blog')">折腾记录</button>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <div class="sh">
-    <span class="sh-tag">Skills</span>
-    <span class="sh-title">技能</span>
-    <div class="sh-line"></div>
-  </div>
-  <div class="skills-grid" id="skills-grid">
-    <div class="ld-box"><div><span class="ld"></span><span class="ld"></span><span class="ld"></span></div><div class="ld-txt">加载中...</div></div>
-  </div>
-
-  <!-- PROJECTS -->
-  <div class="sh">
-    <span class="sh-tag">Projects</span>
-    <span class="sh-title">项目</span>
-    <div class="sh-line"></div>
-    <a class="sh-link" href="https://github.com/CyberWei922" target="_blank">GitHub →</a>
-  </div>
-  <div class="proj-list" id="proj-list">
-    <div class="ld-box"><div><span class="ld"></span><span class="ld"></span><span class="ld"></span></div><div class="ld-txt">加载中...</div></div>
-  </div>
-
-  <!-- STRAVA -->
-  <div class="sh">
-    <span class="sh-tag">Cycling</span>
-    <span class="sh-title">骑行</span>
-    <div class="sh-line"></div>
-    <a class="sh-link" href="https://www.strava.com/athletes/152238954" target="_blank">Strava →</a>
-  </div>
-  <div class="strava-wrap" id="strava-wrap">
-    <div class="ld-box"><div><span class="ld"></span><span class="ld"></span><span class="ld"></span></div><div class="ld-txt">加载骑行数据...</div></div>
-  </div>
-
-  <!-- GEAR -->
-  <div class="sh">
-    <span class="sh-tag">Gear</span>
-    <span class="sh-title">设备</span>
-    <div class="sh-line"></div>
-  </div>
-  <div class="gear-section" id="gear-section">
-    <div class="ld-box"><div><span class="ld"></span><span class="ld"></span><span class="ld"></span></div><div class="ld-txt">加载中...</div></div>
-  </div>
-
-  <!-- ABOUT -->
-  <div class="sh">
-    <span class="sh-tag">About</span>
-    <span class="sh-title">关于</span>
-    <div class="sh-line"></div>
-  </div>
-  <div class="about-grid">
-    <div class="ac-cell"><div class="ac-k">学校</div><div class="ac-v">安徽大学</div></div>
-    <div class="ac-cell"><div class="ac-k">专业</div><div class="ac-v">微电子科学与工程</div></div>
-    <div class="ac-cell"><div class="ac-k">年级</div><div class="ac-v" id="grade-cell">2024级</div></div>
-    <div class="ac-cell"><div class="ac-k">竞赛</div><div class="ac-v">电赛备赛中</div></div>
-  </div>
-
-  <!-- CONTACT -->
-  <div class="sh">
-    <span class="sh-tag">Contact</span>
-    <span class="sh-title">联系</span>
-    <div class="sh-line"></div>
-  </div>
-  <div class="contact-row">
-    <a class="chip" href="https://github.com/CyberWei922" target="_blank"><span class="cdot" style="background:#8b96a8"></span>GitHub</a>
-    <a class="chip" href="https://www.strava.com/athletes/152238954" target="_blank"><span class="cdot" style="background:#fc4c02"></span>Strava</a>
-    <a class="chip" href="https://b23.tv/1czpDiD" target="_blank"><span class="cdot" style="background:#fb7299"></span>Bilibili</a>
-    <a class="chip" href="mailto:2206064568@qq.com"><span class="cdot" style="background:#00d4aa"></span>Email</a>
-    <a class="chip" href="https://qm.qq.com/cgi-bin/qm/qr?k=XRnKf-4KxWCWo-Q-dww75YHuh4SccctN" target="_blank"><span class="cdot" style="background:#12b7f5"></span>QQ</a>
-  </div>
-
-  <footer>
-    <span class="ft" id="footer-copy"></span>
-    <span class="ft">安徽大学 · 微电子</span>
-  </footer>
-</div>
-</div>
-
-<!-- ══ BLOG ══ -->
-<div id="page-blog" class="page">
-<div class="wrap-n">
-  <div class="blog-hero">
-    <h2>折腾记录</h2>
-    <p>电路、代码、还有那些没睡觉的夜晚</p>
-  </div>
-  <div class="blog-toolbar">
-    <div class="filters">
-      <button class="fp active" onclick="filt('all',this)">全部</button>
-      <button class="fp" onclick="filt('hardware',this)">硬件</button>
-      <button class="fp" onclick="filt('software',this)">软件</button>
-      <button class="fp" onclick="filt('life',this)">生活</button>
-    </div>
-  </div>
-  <div class="post-list" id="post-list">
-    <div class="ld-box"><div><span class="ld"></span><span class="ld"></span><span class="ld"></span></div><div class="ld-txt">加载文章...</div></div>
-  </div>
-  <div class="pagination" id="pg-box"></div>
-</div>
-</div>
-
-<!-- ══ ARTICLE ══ -->
-<div id="page-article" class="page">
-<div class="wrap-n">
-  <div class="art-wrap">
-    <button class="back-btn" onclick="go('blog')">← 返回博客</button>
-    <div class="art-meta">
-      <div class="art-title" id="art-title"></div>
-      <div class="art-info">
-        <span class="art-date" id="art-date"></span>
-        <div id="art-tags" style="display:flex;gap:5px;flex-wrap:wrap"></div>
+      <div class="nav-links">
+        <a href="#overview">概览</a>
+        <a href="#projects">精选项目</a>
+        <a href="#skills">技术栈</a>
+        <a href="#honors">荣誉与联系</a>
       </div>
-    </div>
-    <a id="art-gh" class="gh-link" target="_blank">↗ 在 GitHub 查看源文件</a>
-    <div class="art-body" id="art-body"></div>
-    <div class="art-foot">
-      <button class="back-btn" onclick="go('blog')" style="margin:0">← 返回列表</button>
-      <span class="ft" id="art-footer-copy"></span>
-    </div>
-  </div>
-</div>
-</div>
 
-</div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式">
+          <svg id="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="icon-sun" viewBox="0 0 24 24" style="display:none" aria-hidden="true"><path d="M12 4a1 1 0 0 1 1 1v1.2a1 1 0 1 1-2 0V5a1 1 0 0 1 1-1zm0 13.8a1 1 0 0 1 1 1V20a1 1 0 1 1-2 0v-1.2a1 1 0 0 1 1-1zM4 12a1 1 0 0 1 1-1h1.2a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1zm13.8 0a1 1 0 0 1 1-1H20a1 1 0 1 1 0 2h-1.2a1 1 0 0 1-1-1zM6.34 6.34a1 1 0 0 1 1.41 0l.85.85a1 1 0 1 1-1.41 1.41l-.85-.85a1 1 0 0 1 0-1.41zm9.06 9.06a1 1 0 0 1 1.41 0l.85.85a1 1 0 1 1-1.41 1.41l-.85-.85a1 1 0 0 1 0-1.41zm2.26-9.06a1 1 0 0 1 0 1.41l-.85.85a1 1 0 1 1-1.41-1.41l.85-.85a1 1 0 0 1 1.41 0zM8.6 15.4a1 1 0 0 1 0 1.41l-.85.85a1 1 0 0 1-1.41-1.41l.85-.85a1 1 0 0 1 1.41 0zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/CyberWei922" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </div>
+    </nav>
+  </header>
 
-<script>
-/* ── CONFIG ── */
-const OWNER='CyberWei922', REPO='CyberWei922.github.io', BRANCH='main', POSTS_DIR='posts', PER=8;
-
-/* ── NAV ── */
-function go(name){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.nav-pill').forEach(t=>{t.classList.remove('active');t.removeAttribute('aria-current');});
-  document.getElementById('page-'+name).classList.add('active');
-  const t=document.getElementById('tab-'+(name==='article'?'blog':name));
-  if(t){t.classList.add('active');t.setAttribute('aria-current','page');}
-  window.scrollTo(0,0);
-  if(name==='blog'&&!blogFetched) loadBlog();
-}
-
-
-/* ══ SKILLS ══ */
-const COLOR_MAP={
-  blue:{icon:'si-blue',bar:'bar-blue'},
-  teal:{icon:'si-teal',bar:'bar-teal'},
-  amber:{icon:'si-amber',bar:'bar-amber'},
-  purple:{icon:'si-purple',bar:'bar-purple'},
-  green:{icon:'si-green',bar:'bar-green'},
-  coral:{icon:'si-coral',bar:'bar-coral'},
-};
-
-async function loadSkills(){
-  const el=document.getElementById('skills-grid');
-  try{
-    const data=await fetchJSON('data/skills.json');
-    el.innerHTML=data.categories.map(cat=>{
-      const c=COLOR_MAP[cat.color]||COLOR_MAP.teal;
-      return`<div class="skill-card">
-        <div class="skill-card-head">
-          <div class="skill-icon ${c.icon}">${cat.icon}</div>
-          <div class="skill-cat">${cat.label}</div>
-        </div>
-        <div class="skill-list">
-          ${cat.skills.map(s=>`
-            <div class="skill-item">
-              <div class="skill-name">${s.name}</div>
-              <div class="skill-bar-wrap">
-                <div class="skill-bar ${c.bar}" style="width:${s.level*20}%"></div>
-              </div>
-              <div class="skill-note">${s.note}</div>
-            </div>`).join('')}
-        </div>
-      </div>`;
-    }).join('');
-  }catch(e){
-    el.innerHTML=`<div class="msg-box">技能数据加载失败</div>`;
-  }
-}
-
-/* ══ PROJECTS ══ */
-const TAG_CLASS={
-  '网络':'ptag-net','固件逆向':'ptag-net','Linux':'ptag-sys','服务器':'ptag-sys',
-  'Android':'ptag-and','KernelSU':'ptag-and','LSPosed':'ptag-and',
-  'HTML':'ptag-web','CSS':'ptag-web','JavaScript':'ptag-web',
-};
-function ptagClass(t){return TAG_CLASS[t]||'ptag-def'}
-
-async function loadProjects(){
-  const el=document.getElementById('proj-list');
-  try{
-    const data=await fetchJSON('data/projects.json');
-    el.innerHTML=data.map((p,i)=>`
-      <div class="proj-card">
-        <div class="proj-idx">${String(i+1).padStart(2,'0')}</div>
-        <div class="proj-body">
-          <div class="proj-top">
-            <div class="proj-title">${p.title}</div>
-            <div class="proj-date">${p.date||''}</div>
+  <main id="top" class="container">
+    <!-- Section 1: Hero Bento Grid -->
+    <section id="overview">
+      <div class="bento">
+        <!-- Main Profile Bento Card -->
+        <div class="card hero-card span-8 row-2">
+          <div>
+            <span class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              Open to Internship · 合肥
+            </span>
+            <h1 class="hero-title">潘佳纬 <span class="hero-handle">CyberWei</span></h1>
+            <p class="hero-subtitle">AI Agent 工程 · 嵌入式软硬件协同</p>
+            <p class="hero-desc">
+              安徽大学微电子本科在读（2028 届）。关注多模型 Agent 确定性验证闭环与嵌入式底层开发，专注把大模型工具链落到真实硬件上。
+            </p>
           </div>
-          <div class="proj-desc">${p.desc}</div>
-          <div class="proj-tags">${p.tags.map(t=>`<span class="ptag ${ptagClass(t)}">${t}</span>`).join('')}</div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#projects">查看精选项目 ↓</a>
+            <a class="btn" href="https://github.com/CyberWei922" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              GitHub
+            </a>
+            <button class="btn" type="button" data-copy-email>复制联系邮箱</button>
+          </div>
         </div>
-      </div>`).join('');
-  }catch(e){
-    el.innerHTML=`<div class="msg-box">项目数据加载失败</div>`;
-  }
-}
 
-/* ══ STRAVA ══ */
-async function loadStrava(){
-  const el=document.getElementById('strava-wrap');
-  try{
-    const d=await fetchJSON('data/strava.json');
-    const updDate=d.updated_at?d.updated_at.slice(0,10):'';
-    const acts=d.recent_activities||[];
-    el.innerHTML=`
-      <div class="strava-header">
-        <div class="strava-title">
-          <span class="strava-orange strava-dot">⬡</span>
-          <span class="strava-bike-model">美利达 瑞克多 Team &nbsp;·&nbsp; 佳明 Edge 540</span>
+        <!-- Education Card -->
+        <div class="card span-4">
+          <div class="eyebrow">EDUCATION · LOCATION</div>
+          <div class="info-title">安徽大学 · 集成电路学院</div>
+          <div class="info-meta">微电子科学与工程（本科）· 2024.09 – 2028.06</div>
+          <div class="info-tags">
+            <span class="chip">合肥</span>
+            <span class="chip">CET-6: 504</span>
+            <span class="chip">计算机二级 Web</span>
+          </div>
         </div>
-        <div class="strava-updated">更新于 ${updDate}</div>
+
+        <!-- National Award Card (Clickable for Certificate) -->
+        <div class="card award-card span-4" data-lightbox="assets/award-cert.jpg" data-caption="第九届（2026）全国大学生嵌入式芯片与系统设计竞赛 · FPGA 创新设计赛道全国总决赛三等奖">
+          <div class="eyebrow">HIGHLIGHT AWARD</div>
+          <div class="award-badge">全国总决赛三等奖</div>
+          <div class="info-meta">第九届全国大学生嵌入式芯片与系统设计竞赛（队长）</div>
+          <div class="award-link-hint">点击查看获奖证书 ↗</div>
+        </div>
+
+        <!-- Dual Focus Row -->
+        <div class="card focus-card span-6">
+          <div class="focus-head">
+            <span class="focus-title">AI / Agent 工程闭环</span>
+            <span class="focus-num">TRACK 01</span>
+          </div>
+          <p class="focus-desc">
+            多模型协作编排、CPU 确定性验证与变异体自测、<code>llama.cpp</code> 本地部署调优，以及基于 MCP / Skill / Harness 的工程化落地。
+          </p>
+        </div>
+
+        <div class="card focus-card span-6">
+          <div class="focus-head">
+            <span class="focus-title">嵌入式与底层系统协同</span>
+            <span class="focus-num">TRACK 02</span>
+          </div>
+          <p class="focus-desc">
+            TI MSPM0 裸机状态机与外设驱动、树莓派 OpenCV 低延迟边缘视觉、以及高通 SM8550 平台 Android 设备树（DTS/GKI）维护与真机 Bring-up。
+          </p>
+        </div>
       </div>
-      <div class="strava-stats">
-        <div class="strava-stat">
-          <span class="ss-val">${d.all_time.distance_km.toLocaleString()}<span> km</span></span>
-          <div class="ss-lbl">累计骑行距离</div>
+    </section>
+
+    <!-- Section 2: Featured Projects Bento Showcase -->
+    <section id="projects">
+      <div class="section-head">
+        <h2 class="section-title">精选项目</h2>
+        <span class="section-sub">CLICK DIAGRAMS TO ZOOM · 4 PROJECTS</span>
+      </div>
+
+      <div class="bento">
+        <!-- Project 1: RTLAgent (Full-width Featured) -->
+        <article class="card project-featured span-12">
+          <div class="project-body">
+            <div class="project-top-row">
+              <span class="badge-accent">嵌入式智能体赛道国赛三等奖</span>
+              <span class="badge-muted">2026.09 – 2026.11</span>
+            </div>
+            <h3 class="project-title">可验证 RTL 闭环设计智能体</h3>
+            <p class="project-summary">
+              针对单卡小模型生成 RTL 易错、缺测试台的痛点，构建离线多模型协作与自动化仿真综合验证闭环。
+            </p>
+
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-val">+52.5%</div>
+                <div class="kpi-label">归一化增益 (vs 8B 基线)</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val">-42%</div>
+                <div class="kpi-label">持久化 Vivado 综合耗时</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val">7×</div>
+                <div class="kpi-label">单卡编码阶段解码提速</div>
+              </div>
+            </div>
+
+            <ul class="project-points">
+              <li>设计 27B 规划诊断 + 8B 编码多模型协作架构，基于 <code>llama.cpp</code> 单卡离线部署。</li>
+              <li>构建 CPU 确定性测试台与变异体检验闭环，结合自研持久化 Vivado 后端防止候选退步。</li>
+              <li>在赛事方提供题库上大幅超越 8B 官方基线，并在开发集评测中超越 27B 单模型方案。</li>
+            </ul>
+
+            <div class="stack-row">
+              <span class="chip">Python</span>
+              <span class="chip">llama.cpp</span>
+              <span class="chip">Docker</span>
+              <span class="chip">Vivado</span>
+              <span class="chip">Verilog HDL</span>
+            </div>
+
+            <div class="link-row">
+              <a class="btn btn-primary" href="https://github.com/CyberWei922/44959_rtlagent" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+              <button class="btn" type="button" data-lightbox="assets/award-cert.jpg" data-caption="第九届全国大学生嵌入式芯片与系统设计竞赛全国总决赛三等奖证书">查看国赛证书</button>
+            </div>
+          </div>
+
+          <div class="media-frame" data-lightbox="assets/rtlagent-arch.png" data-caption="可验证 RTL 闭环设计智能体 — 规划、自测、程序检查与修复环架构">
+            <img src="assets/rtlagent-arch.png" alt="可验证 RTL 闭环设计智能体系统架构图" loading="lazy">
+            <div class="media-caption">
+              <span>SYSTEM ARCHITECTURE</span>
+              <span>点击放大 ↗</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: FPGAgent (Full-width Featured Reverse) -->
+        <article class="card project-featured reverse span-12">
+          <div class="media-frame" data-lightbox="assets/fpgagent-ui.png" data-caption="FPGAgent — 浏览器端对话式虚拟 FPGA 工作台（门级原理图 + 实时波形 + 虚拟板卡）">
+            <img src="assets/fpgagent-ui.png" alt="FPGAgent 浏览器端虚拟 FPGA 工作台界面" loading="lazy">
+            <div class="media-caption">
+              <span>BROWSER WORKBENCH UI</span>
+              <span>点击放大 ↗</span>
+            </div>
+          </div>
+
+          <div class="project-body">
+            <div class="project-top-row">
+              <span class="badge-accent">Qoder 高校创造力大赛参赛项目</span>
+              <span class="badge-muted">2026.11</span>
+            </div>
+            <h3 class="project-title">FPGAgent — 专注于 FPGA 的 AI Agent</h3>
+            <p class="project-summary">
+              面向数字电路学习与原型验证的浏览器端虚拟 FPGA 实验室，支持自然语言生成、自测与可视化仿真。
+            </p>
+
+            <ul class="project-points">
+              <li>作为队长统筹三人分工，开发前冻结前端、仿真引擎与 Agent 三端数据契约，通过 Git 分支与 PR 评审协作。</li>
+              <li>主导浏览器端交互工作台开发，集成虚拟板卡外设配置、门级信号流动动画与实时波形视图。</li>
+              <li>支持免本地环境在线运行，已完成云函数代理与按项目维度限流设计。</li>
+            </ul>
+
+            <div class="stack-row">
+              <span class="chip">JavaScript</span>
+              <span class="chip">React</span>
+              <span class="chip">Canvas</span>
+              <span class="chip">Vite</span>
+              <span class="chip">Cloud Functions</span>
+            </div>
+
+            <div class="link-row">
+              <a class="btn btn-primary" href="https://github.com/CyberWei922/FPGAgent" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+              <a class="btn" href="https://cyberwei.me/FPGAgent/" target="_blank" rel="noopener" title="部署 GitHub Pages 后即可直接访问">在线工作台 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: 2026 Ti-Cup H (Half Width) -->
+        <article class="card project-half span-6">
+          <div class="diagram-box" aria-label="视觉追踪与运动控制链路图">
+            <svg viewBox="0 0 520 128" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" opacity="0.55"/>
+                </marker>
+              </defs>
+              <g font-family="JetBrains Mono, PingFang SC, sans-serif">
+                <rect x="8" y="22" width="142" height="84" rx="12" fill="var(--surface)" stroke="var(--border-hover)" stroke-width="1.2"/>
+                <text x="79" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">Raspberry Pi 4B</text>
+                <text x="79" y="68" text-anchor="middle" font-size="11" fill="var(--ink)">OpenCV 视觉追踪</text>
+                <text x="79" y="88" text-anchor="middle" font-size="10.5" fill="var(--green)" font-weight="600">60 FPS · 10% CPU</text>
+
+                <line x1="150" y1="64" x2="188" y2="64" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arr)"/>
+                <text x="169" y="54" text-anchor="middle" font-size="9.5" fill="var(--muted)">JSONL</text>
+
+                <rect x="192" y="22" width="146" height="84" rx="12" fill="var(--surface)" stroke="var(--border-hover)" stroke-width="1.2"/>
+                <text x="265" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">TI MSPM0 (C 裸机)</text>
+                <text x="265" y="68" text-anchor="middle" font-size="11" fill="var(--ink)">三态闭环状态机</text>
+                <text x="265" y="88" text-anchor="middle" font-size="10" fill="var(--muted)">STOP / STRAIGHT / CURVE</text>
+
+                <line x1="338" y1="64" x2="376" y2="64" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arr)"/>
+                <text x="357" y="54" text-anchor="middle" font-size="9.5" fill="var(--muted)">I²C/PWM</text>
+
+                <rect x="380" y="22" width="132" height="84" rx="12" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+                <text x="446" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">外设执行层</text>
+                <text x="446" y="68" text-anchor="middle" font-size="10.5" fill="var(--muted)">红外 · MPU6050</text>
+                <text x="446" y="86" text-anchor="middle" font-size="10.5" fill="var(--muted)">编码器 · 电机 · OLED</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="project-top-row">
+            <span class="badge-accent">2026 全国电赛 H 题参赛项目</span>
+            <span class="badge-muted">2026.07 – 2026.08</span>
+          </div>
+          <h3 class="project-title">实时视觉追踪与运动控制系统</h3>
+          <p class="project-summary">
+            独立完成树莓派边缘视觉检测与 TI MSPM0 裸机底层运动控制全链路开发，实机稳定 60 FPS（CPU 仅占 10%），解决弯道误触发与累计偏航。
+          </p>
+          <div class="stack-row">
+            <span class="chip">Python</span>
+            <span class="chip">OpenCV</span>
+            <span class="chip">C (MSPM0)</span>
+            <span class="chip">树莓派 4B</span>
+          </div>
+          <div class="link-row">
+            <a class="btn" href="https://github.com/CyberWei922/Raspberry_Pi_Ball_Vision" target="_blank" rel="noopener">视觉仓库 ↗</a>
+            <a class="btn" href="https://github.com/CyberWei922/2026Ti-Cup-H" target="_blank" rel="noopener">控制仓库 ↗</a>
+          </div>
+        </article>
+
+        <!-- Project 4: Android Xiaomi 13 Ultra (Half Width) -->
+        <article class="card project-half span-6">
+          <div class="diagram-box" aria-label="Android 17 底层移植架构图">
+            <svg viewBox="0 0 520 128" xmlns="http://www.w3.org/2000/svg">
+              <g font-family="JetBrains Mono, PingFang SC, sans-serif">
+                <rect x="14" y="14" width="492" height="28" rx="8" fill="var(--surface)" stroke="var(--border-hover)" stroke-width="1.2"/>
+                <text x="260" y="32" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)">Android 17 AOSP · SELinux Enforcing</text>
+
+                <rect x="14" y="50" width="240" height="28" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+                <text x="134" y="68" text-anchor="middle" font-size="11" fill="var(--ink)">Linux 5.15 GKI 内核模块补丁</text>
+
+                <rect x="266" y="50" width="240" height="28" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+                <text x="386" y="68" text-anchor="middle" font-size="11" fill="var(--ink)">SM8550 Device Tree (DTS/DTBO)</text>
+
+                <rect x="14" y="86" width="492" height="28" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+                <text x="260" y="104" text-anchor="middle" font-size="11" fill="var(--green)" font-weight="600">Xiaomi 13 Ultra (ishtar) 真机回归：Camera · 屏下指纹 · NFC · BT</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="project-top-row">
+            <span class="badge-accent">开源底层系统维护</span>
+            <span class="badge-muted">2026.10 – 至今</span>
+          </div>
+          <h3 class="project-title">小米 13 Ultra (SM8550) Android 17 系统移植</h3>
+          <p class="project-summary">
+            维护高通 SM8550 设备树、DTS/DTBO 与 Linux 5.15 GKI 补丁，在默认 SELinux Enforcing 下完成多轮真机 Bring-up 与核心外设回归验证。
+          </p>
+          <div class="stack-row">
+            <span class="chip">Linux 5.15 GKI</span>
+            <span class="chip">DTS / DTBO</span>
+            <span class="chip">AOSP</span>
+            <span class="chip">SELinux</span>
+          </div>
+          <div class="link-row">
+            <a class="btn" href="https://github.com/CyberWei922/android_xiaomi_ishtar" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3: Skills Bento (3 Equal Columns) -->
+    <section id="skills">
+      <div class="section-head">
+        <h2 class="section-title">技术栈</h2>
+        <span class="section-sub">LANGUAGES · AI AGENT · EMBEDDED &amp; PLATFORM</span>
+      </div>
+
+      <div class="bento">
+        <div class="card skill-card span-4">
+          <div class="eyebrow">01 · LANGUAGES</div>
+          <ul class="skill-list">
+            <li><span class="skill-key">Python</span><span class="skill-val">Agent 编排 · OpenCV</span></li>
+            <li><span class="skill-key">C</span><span class="skill-val">MCU 裸机与状态机</span></li>
+            <li><span class="skill-key">JavaScript</span><span class="skill-val">Web 与云函数</span></li>
+            <li><span class="skill-key">Verilog HDL</span><span class="skill-val">RTL 设计与仿真</span></li>
+            <li><span class="skill-key">Shell</span><span class="skill-val">Linux 自动化脚本</span></li>
+          </ul>
         </div>
-        <div class="strava-stat">
-          <span class="ss-val">${d.all_time.count}<span> 次</span></span>
-          <div class="ss-lbl">累计出行次数</div>
+
+        <div class="card skill-card span-4">
+          <div class="eyebrow">02 · AI / AGENT ENGINEERING</div>
+          <ul class="skill-list">
+            <li><span class="skill-key">Agent 辅助开发</span><span class="skill-val">Claude Code · Codex</span></li>
+            <li><span class="skill-key">协议与扩展</span><span class="skill-val">MCP · 自定义 Skill</span></li>
+            <li><span class="skill-key">本地推理</span><span class="skill-val">llama.cpp 部署与调优</span></li>
+            <li><span class="skill-key">闭环验证</span><span class="skill-val">多模型协作 · 确定性自测</span></li>
+            <li><span class="skill-key">流程编排</span><span class="skill-val">Prompt 工程 · Harness</span></li>
+          </ul>
         </div>
-        <div class="strava-stat">
-          <span class="ss-val">${d.all_time.elevation_m.toLocaleString()}<span> m</span></span>
-          <div class="ss-lbl">累计爬升</div>
-        </div>
-        <div class="strava-stat">
-          <span class="ss-val">${d.biggest_ride_km}<span> km</span></span>
-          <div class="ss-lbl">最长单次</div>
-        </div>
-        <div class="strava-stat">
-          <span class="ss-val">${d.ytd.distance_km.toLocaleString()}<span> km</span></span>
-          <div class="ss-lbl">今年骑行距离</div>
-        </div>
-        <div class="strava-stat">
-          <span class="ss-val">${d.recent_4w.distance_km}<span> km</span></span>
-          <div class="ss-lbl">近4周距离</div>
+
+        <div class="card skill-card span-4">
+          <div class="eyebrow">03 · EMBEDDED &amp; PLATFORM</div>
+          <ul class="skill-list">
+            <li><span class="skill-key">跨平台开发</span><span class="skill-val">macOS · Linux · Windows</span></li>
+            <li><span class="skill-key">工程基础设施</span><span class="skill-val">Git · Docker · Ubuntu</span></li>
+            <li><span class="skill-key">MCU 与视觉</span><span class="skill-val">MSPM0 · ESP32 · 树莓派</span></li>
+            <li><span class="skill-key">底层系统</span><span class="skill-val">Android DTS · GKI · SELinux</span></li>
+            <li><span class="skill-key">FPGA 工具链</span><span class="skill-val">Vivado 仿真与综合自动化</span></li>
+          </ul>
         </div>
       </div>
-      ${acts.length?`
-      <div style="font-family:var(--mono);font-size:10px;color:var(--mt);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px">最近活动</div>
-      <div class="strava-activities">
-        ${acts.map(a=>`
-          <div class="act-card">
-            <div class="act-left">
-              <div class="act-name">${a.name}</div>
-              <div class="act-date">${a.date}</div>
-            </div>
-            <div class="act-right">
-              <div class="act-metric">
-                <span class="act-val">${a.distance_km}</span>
-                <span class="act-unit">km</span>
-              </div>
-              <div class="act-metric">
-                <span class="act-val">${a.avg_speed_kmh}</span>
-                <span class="act-unit">km/h</span>
-              </div>
-              <div class="act-metric">
-                <span class="act-val">${a.elevation_m}</span>
-                <span class="act-unit">m↑</span>
-              </div>
-            </div>
-          </div>`).join('')}
-      </div>`:''}
-      <a class="strava-link" href="${d.strava_url}" target="_blank">↗ 在 Strava 查看完整记录</a>`;
-  }catch(e){
-    el.innerHTML=`<div class="msg-box">骑行数据加载失败，请确认 data/strava.json 已生成</div>`;
-  }
-}
+    </section>
 
-/* ══ GEAR ══ */
-async function loadGear(){
-  const el=document.getElementById('gear-section');
-  try{
-    const data=await fetchJSON('data/gear.json');
-    el.innerHTML=data.categories.map(cat=>`
-      <div class="gear-category">
-        <div class="gear-cat-label">${cat.label}</div>
-        <div class="gear-grid">
-          ${cat.items.map(item=>`
-            <div class="gear-card">
-              <div class="gear-top">
-                <div class="gear-emoji">${item.icon}</div>
-                <div class="gear-info">
-                  <div class="gear-name">${item.name}</div>
-                  <div class="gear-role">${item.role}</div>
-                </div>
+    <!-- Section 4: Honors & Contact -->
+    <section id="honors">
+      <div class="section-head">
+        <h2 class="section-title">荣誉与联系</h2>
+        <span class="section-sub">CREDENTIALS · GET IN TOUCH</span>
+      </div>
+
+      <div class="bento">
+        <div class="card span-8">
+          <div class="eyebrow">HONORS &amp; CERTIFICATIONS</div>
+          <ul class="honor-list">
+            <li class="honor-item">
+              <div>
+                <div class="honor-name">第九届全国大学生嵌入式芯片与系统设计竞赛 · 全国总决赛三等奖</div>
+                <div class="honor-detail">FPGA 创新设计赛道（AMD RTL 本地智能体）· 队长 · 2026.11</div>
               </div>
-              <div class="gear-desc">${item.desc}</div>
-              <div class="gear-tags">${item.tags.map(t=>`<span class="gtag">${t}</span>`).join('')}</div>
-            </div>`).join('')}
+              <button class="btn" type="button" data-lightbox="assets/award-cert.jpg" data-caption="第九届全国大学生嵌入式芯片与系统设计竞赛全国总决赛三等奖证书">证书 ↗</button>
+            </li>
+            <li class="honor-item">
+              <div>
+                <div class="honor-name">大学英语六级（CET-6：504）</div>
+                <div class="honor-detail">流畅阅读英文技术文档、芯片手册与论文</div>
+              </div>
+            </li>
+            <li class="honor-item">
+              <div>
+                <div class="honor-name">全国计算机等级考试二级（Web 程序设计）</div>
+                <div class="honor-detail">核心与自学课程：数据结构、C 语言、Python、Web 开发基础、Linux 系统基础</div>
+              </div>
+            </li>
+          </ul>
         </div>
-      </div>`).join('');
-  }catch(e){
-    el.innerHTML=`<div class="msg-box">设备数据加载失败</div>`;
-  }
-}
 
-/* ══ BLOG ══ */
-let all=[],fld=[],pg=1,blogFetched=false;
+        <div class="card contact-card span-4">
+          <div>
+            <div class="eyebrow">CONTACT</div>
+            <div class="info-title">联系与交流</div>
+            <p class="info-meta" style="margin-top:8px;">
+              意向方向：AI Agent / 大模型应用工程、嵌入式软件与软硬件协同（合肥）。
+            </p>
+          </div>
+          <div>
+            <div class="contact-email">avicii922@outlook.com</div>
+            <div class="btn-row" style="margin-top:14px;">
+              <button class="btn btn-primary" type="button" data-copy-email>复制邮箱</button>
+              <a class="btn" href="https://github.com/CyberWei922" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-async function loadBlog(){
-  blogFetched=true;
-  const el=document.getElementById('post-list');
-  try{
-    const files=await fetchJSON(
-      `https://api.github.com/repos/${OWNER}/${REPO}/contents/${POSTS_DIR}?ref=${BRANCH}`);
-    const mds=files.filter(f=>f.name.endsWith('.md')).reverse();
-    if(!mds.length){
-      el.innerHTML=`<div class="msg-box">posts/ 目录下还没有文章<br><span style="font-size:11px;font-family:var(--mono)">新建 posts/hello.md 即可发布</span></div>`;
-      return;
-    }
-    const posts=await Promise.all(mds.map(async f=>{
-      const r=await fetch(f.download_url);
-      const raw=await r.text();
-      const{meta,body}=parseFront(raw);
-      return{slug:f.name.replace(/\.md$/,''),body,meta,url:f.html_url};
-    }));
-    all=posts.sort((a,b)=>{
-      if(a.meta.date&&b.meta.date)return new Date(b.meta.date)-new Date(a.meta.date);
-      return a.meta.date?-1:b.meta.date?1:0;
-    });
-    filt('all');
-  }catch(e){
-    el.innerHTML=`<div class="msg-box">⚠ 文章加载失败<br><span style="font-size:11px;font-family:var(--mono)">确认 ${OWNER}/${REPO}/posts/ 目录存在</span></div>`;
-  }
-}
+  <footer class="footer">
+    <span>© 2026 潘佳纬 (CyberWei) · Built for engineering clarity.</span>
+    <span>cyberwei.me</span>
+  </footer>
 
-function parseFront(raw){
-  const meta={title:'无标题',date:'',tags:[],desc:''};
-  const m=raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-  if(!m)return{meta,body:raw};
-  const fm=m[1],body=raw.slice(m[0].length).trim();
-  const g=k=>{const r=fm.match(new RegExp('^'+k+':\\s*["\']?(.+?)["\']?\\s*$','m'));return r?r[1].trim():''};
-  meta.title=g('title')||meta.title;
-  meta.date=g('date');meta.desc=g('desc')||g('description');
-  const tl=fm.match(/^tags:\s*\[([^\]]*)\]/m);
-  if(tl)meta.tags=tl[1].split(',').map(t=>t.trim().replace(/["']/g,'')).filter(Boolean);
-  return{meta,body};
-}
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览">
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="">
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
 
-const HW=['硬件','hardware','EE','电路','嵌入式','fpga','mcu'];
-const SW=['软件','software','代码','前端','web','python','js','linux'];
-const LF=['生活','life','随笔','杂谈'];
-function btc(t){const l=t.toLowerCase();if(HW.some(k=>l.includes(k)))return'hw';if(SW.some(k=>l.includes(k)))return'sw';if(LF.some(k=>l.includes(k)))return'lf';return'df'}
-const BMAP={hardware:HW,software:SW,life:LF};
+  <!-- Copy Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-function filt(f,btn){
-  pg=1;
-  document.querySelectorAll('.fp').forEach(b=>b.classList.remove('active'));
-  if(btn)btn.classList.add('active');
-  fld=f==='all'?all:all.filter(p=>p.meta.tags.some(t=>BMAP[f]?.some(k=>t.toLowerCase().includes(k))));
-  renderBlog();
-}
-
-function renderBlog(){
-  const el=document.getElementById('post-list'),pgEl=document.getElementById('pg-box');
-  if(!fld.length){el.innerHTML=`<div class="msg-box">这个分类暂无文章</div>`;pgEl.innerHTML='';return;}
-  const tot=Math.ceil(fld.length/PER),sl=fld.slice((pg-1)*PER,pg*PER);
-  el.innerHTML=sl.map((p,i)=>{
-    const idx=(pg-1)*PER+i+1;
-    const snip=p.meta.desc||p.body.replace(/#{1,6}\s[^\n]*/g,'').replace(/[*`\[\]!]/g,'').replace(/\n+/g,' ').trim().slice(0,100)+'...';
-    return`<div class="post-card" onclick="openPost('${p.slug}')">
-      <div class="post-idx">${String(idx).padStart(2,'0')}</div>
-      <div class="post-main">
-        <div class="post-row"><div class="post-title">${p.meta.title}</div><div class="post-date">${p.meta.date}</div></div>
-        <div class="post-snip">${snip}</div>
-        <div class="post-tags">${p.meta.tags.map(t=>`<span class="blgtag ${btc(t)}">${t}</span>`).join('')}</div>
-      </div></div>`;
-  }).join('');
-  if(tot<=1){pgEl.innerHTML='';return;}
-  let h=`<button class="pg" onclick="gp(${pg-1})" ${pg===1?'disabled':''}>←</button>`;
-  for(let i=1;i<=tot;i++)h+=`<button class="pg ${i===pg?'cur':''}" onclick="gp(${i})">${i}</button>`;
-  h+=`<button class="pg" onclick="gp(${pg+1})" ${pg===tot?'disabled':''}>→</button>`;
-  pgEl.innerHTML=h;
-}
-
-function gp(n){const t=Math.ceil(fld.length/PER);if(n<1||n>t)return;pg=n;renderBlog();window.scrollTo(0,0)}
-
-function openPost(slug){
-  const post=all.find(p=>p.slug===slug);if(!post)return;
-  go('article');
-  document.getElementById('art-title').textContent=post.meta.title;
-  document.getElementById('art-date').textContent=post.meta.date;
-  document.getElementById('art-tags').innerHTML=post.meta.tags.map(t=>`<span class="blgtag ${btc(t)}">${t}</span>`).join('');
-  document.getElementById('art-gh').href=post.url;
-  document.getElementById('art-body').innerHTML=marked.parse(post.body);
-}
-
-/* ── FETCH helper with sessionStorage cache ── */
-async function fetchJSON(url){
-  const cached=sessionStorage.getItem(url);
-  if(cached)return JSON.parse(cached);
-  const r=await fetch(url);
-  if(!r.ok) throw new Error(r.status);
-  const data=await r.json();
-  try{sessionStorage.setItem(url,JSON.stringify(data));}catch(_){}
-  return data;
-}
-
-/* ── INIT ── */
-(function(){
-  const yr=new Date().getFullYear();
-  const copy=`© 2024${yr>2024?'–'+yr:''} CyberWei`;
-  const fc=document.getElementById('footer-copy');
-  const afc=document.getElementById('art-footer-copy');
-  if(fc)fc.textContent=copy;
-  if(afc)afc.textContent=copy;
-
-  // 动态年级：入学年 2024，每年 9 月升年级
-  const enrollYear=2024;
-  const now=new Date();
-  const academic=now.getMonth()>=8?now.getFullYear():now.getFullYear()-1;
-  const yearNum=Math.min(academic-enrollYear+1,4);
-  const yearMap=['大一','大二','大三','大四'];
-  const gc=document.getElementById('grade-cell');
-  if(gc)gc.textContent=`2024级 ${yearMap[yearNum-1]||''}`;
-})();
-
-requestAnimationFrame(() => {
-  document.body.classList.add('is-ready');
-});
-
-Promise.allSettled([loadSkills(), loadProjects(), loadStrava(), loadGear()]);
-</script>
+  <script src="assets/app.js"></script>
 </body>
 </html>
